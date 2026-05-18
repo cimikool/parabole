@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Parabole & Hyperbole – Tronc Commun Maroc + Nouveaux Exercices</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js?config=TeX-AMS_HTML"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f1f5f9; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; padding: 20px; color: #0f172a; }
+        .container { max-width: 1300px; margin: auto; }
+        h1 { font-size: 1.9rem; background: linear-gradient(135deg, #1e3c72, #2b4f7c); -webkit-background-clip: text; background-clip: text; color: transparent; text-align: center; margin-bottom: 0.5rem; }
+        .badge { text-align: center; font-weight: 500; margin-bottom: 2rem; color: #2d6a4f; }
+        .card { background: white; border-radius: 2rem; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
+        .card-title { font-size: 1.6rem; font-weight: 700; border-left: 8px solid #f4a261; padding-left: 1rem; margin-bottom: 1rem; color: #1e4a76; }
+        .split-lang { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: 1rem 0; }
+        .fr { background: #eef2ff; flex: 1; padding: 1rem; border-radius: 1.5rem; border-left: 5px solid #2c7da0; }
+        .darija { background: #fff3e0; flex: 1; padding: 1rem; border-radius: 1.5rem; border-right: 5px solid #e9c46a; font-family: 'Segoe UI', 'Traditional Arabic', 'Amiri'; }
+        .highlight { background: #ffe8d9; padding: 0.2rem 0.5rem; border-radius: 20px; font-family: monospace; }
+        .example-box, .correction-box { background: #f8fafc; border-radius: 1.5rem; padding: 1.2rem; margin-top: 1rem; border: 1px solid #e2e8f0; }
+        .correction-box { background: #e6f7e6; border-left: 6px solid #2e7d32; }
+        .btn-toggle, .btn-solution { background: #2c7da0; border: none; color: white; padding: 6px 18px; border-radius: 30px; cursor: pointer; font-weight: 600; margin-top: 8px; margin-right: 8px; }
+        .graph-container { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin: 1.5rem 0; }
+        .graph-card { background: #ffffff; border-radius: 1.8rem; padding: 1rem; box-shadow: 0 4px 14px rgba(0,0,0,0.1); flex: 1; min-width: 300px; text-align: center; }
+        canvas { background: #fefcf5; border-radius: 1.2rem; border: 1px solid #cbd5e1; max-width: 100%; height: auto; }
+        .slider-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; justify-content: space-between; }
+        .param-value { background: #e2e8f0; padding: 4px 12px; border-radius: 40px; font-family: monospace; }
+        button { background: #2c7da0; border: none; color: white; padding: 6px 18px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .exercises-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+        .exercise { background: #fef9e6; border-radius: 1.5rem; padding: 1.2rem; border: 1px solid #ffd966; }
+        .exercise input { padding: 0.5rem; border-radius: 40px; border: 1px solid #cbd5e1; width: 100px; margin-top: 10px; margin-right: 10px; }
+        .feedback { margin-top: 12px; font-size: 0.9rem; font-weight: 500; }
+        .correct { color: #15803d; }
+        .incorrect { color: #b91c1c; }
+        footer { text-align: center; margin-top: 2rem; color: #475569; font-size: 0.8rem; }
+        @media (max-width: 780px) { .split-lang { flex-direction: column; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📈 Parabole & Hyperbole <br><span style="font-size: 1.2rem;">Cours + Exercices – Tronc Commun Maroc</span></h1>
+    <div class="badge">🇫🇷 Français • 🗣️ Darija • 📐 Graphiques interactifs • ✅ Niveau Tronc Commun</div>
+
+    <!-- ============= PARABOLE (second degré) ============= -->
+    <div class="card">
+        <div class="card-title">🪁 1. Parabole (القطع المكافئ)</div>
+        <div class="split-lang">
+            <div class="fr">
+                <p><strong>Définition :</strong> Une parabole est la courbe d’une fonction polynôme du second degré :</p>
+                <p>\[ f(x) = ax^2 + bx + c \quad (a \neq 0) \]</p>
+                <p>📌 <strong>Concavité :</strong> si \(a > 0\) → ouverte vers le haut (minimum) ; si \(a < 0\) → ouverte vers le bas (maximum).</p>
+                <p>📌 <strong>Sommet S :</strong> \( x_S = -\frac{b}{2a} \) , \( y_S = f(x_S) \).<br>
+                📌 <strong>Axe de symétrie :</strong> droite verticale \(x = x_S\).</p>
+                <p>📌 <strong>Forme canonique :</strong> \( f(x) = a(x-h)^2 + k \) avec \(h = x_S, k = y_S\).</p>
+            </div>
+            <div class="darija">
+                <p>🗣️ <strong>بالدارجة:</strong> القطع المكافئ هو رسم دالة مربعة بحال \(f(x)=ax^2+bx+c\).</p>
+                <p>🔹 إدا كان \(a > 0\) كتكون مقلوبة لفوق (عندها أدنى قيمة).<br>
+                🔹 إدا كان \(a < 0\) كتكون مقلوبة لتحت (عندها أعلى قيمة).</p>
+                <p>⭐ الرأس (sommet) هو أعلى نقطة ولا أدنى نقطة ف المنحنى.<br>
+                ⚡ معادلة محور التناظر: \(x = -\frac{b}{2a}\).</p>
+                <p><strong>مثال:</strong> \(f(x)=2x^2-4x+1\) → \(x_S = \frac{4}{4}=1\) , \(y_S = -1\) → الرأس \((1,-1)\).</p>
+            </div>
+        </div>
+        <!-- graphique interactif parabole -->
+        <div class="graph-container">
+            <div class="graph-card">
+                <canvas id="parabolaCanvas" width="550" height="420" style="width:100%; height:auto; max-width:550px; aspect-ratio:550/420"></canvas>
+                <div class="slider-group"><label>a : </label><input type="range" id="parabA" min="-2.5" max="2.5" step="0.05" value="1"><span id="aVal" class="param-value">1.00</span></div>
+                <div class="slider-group"><label>b : </label><input type="range" id="parabB" min="-5" max="5" step="0.1" value="0"><span id="bVal" class="param-value">0.00</span></div>
+                <div class="slider-group"><label>c : </label><input type="range" id="parabC" min="-6" max="8" step="0.2" value="0"><span id="cVal" class="param-value">0.00</span></div>
+                <button id="resetParab">⟳ Réinitialiser (a=1,b=0,c=0)</button>
+                <div id="parabMath" style="margin-top: 10px; background:#eef2ff; border-radius:20px; padding:6px;">📐 \(f(x) = 1x^2\) | Sommet (0,0)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= HYPERBOLE (fonction homographique f(x)=k/x) ============= -->
+    <div class="card">
+        <div class="card-title">⚡ 2. Hyperbole (القطع الزائد) – \( f(x) = \frac{k}{x} \)</div>
+        <div class="split-lang">
+            <div class="fr">
+                <p><strong>Définition :</strong> Une hyperbole (rectangulaire) est la courbe représentative de la fonction \( f(x) = \frac{k}{x} \) avec \(k \neq 0\).</p>
+                <p>📌 Deux branches symétriques par rapport à l’origine.<br>
+                📌 <strong>Asymptotes :</strong> les axes des coordonnées (droites \(x=0\) et \(y=0\)).<br>
+                📌 Si \(k > 0\) : les branches sont dans les quadrants I et III.<br>
+                📌 Si \(k < 0\) : les branches sont dans les quadrants II et IV.</p>
+                <p>📌 <strong>Cas particulier :</strong> \(f(x)=\frac{1}{x}\) (k=1).</p>
+            </div>
+            <div class="darija">
+                <p>🗣️ <strong>بالدارجة:</strong> القطع الزائد (de base) كيكون من الشكل \(f(x) = \frac{k}{x}\).</p>
+                <p>🔹 عندو فرعين.<br>
+                🔹 خطوط مقاربة (asymptotes) هي محور \(x=0\) و \(y=0\).<br>
+                🔹 إدا كان \(k > 0\) : الفرعين ف الربع I و III.<br>
+                🔹 إدا كان \(k < 0\) : الفرعين ف الربع II و IV.</p>
+                <p>⭐ مثال: \(f(x)=\frac{2}{x}\) كتكون متقاربة مع المحاور.</p>
+            </div>
+        </div>
+        <div class="graph-container">
+            <div class="graph-card">
+                <canvas id="hyperbolaCanvas" width="550" height="420" style="width:100%; height:auto; max-width:550px; aspect-ratio:550/420"></canvas>
+                <div class="slider-group"><label>k (معامل) : </label><input type="range" id="hypK" min="-5" max="5" step="0.2" value="1"><span id="hypKVal" class="param-value">1.00</span></div>
+                <button id="resetHyp">⟳ Réinitialiser (k=1)</button>
+                <div id="hyperMath" style="margin-top: 10px; background:#eef2ff; border-radius:20px; padding:6px;">📐 \( f(x) = \frac{1}{x} \) | Asymptotes x=0, y=0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= EXERCICE CORRIGÉ : f(x) = (x²-1)/(x²+1) ============= -->
+    <div class="card">
+        <div class="card-title">🧮 3. Exercice corrigé (Tronc commun) : \( f(x) = \frac{x^2-1}{x^2+1} \)</div>
+        <div class="split-lang">
+            <div class="fr">
+                <p><strong>Énoncé :</strong> On considère la fonction \( f \) définie sur \(\mathbb{R}\) par \( f(x) = \frac{x^2-1}{x^2+1} \).</p>
+                <ol>
+                    <li>Déterminer les limites de \( f \) en \( +\infty \) et \( -\infty \).</li>
+                    <li>Étudier le signe de \( f(x) \) sur \(\mathbb{R}\).</li>
+                    <li>Résoudre graphiquement l’inéquation \( f(x) \ge 0 \).</li>
+                    <li>En déduire les valeurs de \( x \) pour lesquelles \( f(x) < 0 \).</li>
+                </ol>
+            </div>
+            <div class="darija">
+                <p>🗣️ التمرين: \( f(x) = \frac{x^2-1}{x^2+1} \).<br>
+                1. أحسب النهايات عند \(+\infty\) و \(-\infty\).<br>
+                2. دراسة إشارة \(f(x)\).<br>
+                3. حل \(f(x) \ge 0\) بيانيا.<br>
+                4. استنتج \(f(x) < 0\).</p>
+            </div>
+        </div>
+        <button class="btn-toggle" id="toggleCorrection">📖 Afficher la correction complète</button>
+        <div id="correctionDetails" style="display: none;" class="correction-box">
+            <h3>✅ Correction détaillée (français + darija)</h3>
+            <p><strong>1. Limites en l’infini :</strong><br>
+            Pour \(x \to \pm\infty\), \(x^2\) domine : \(f(x) = \frac{x^2(1 - 1/x^2)}{x^2(1+1/x^2)} = \frac{1 - 1/x^2}{1+1/x^2} \to 1\).<br>
+            Donc \(\displaystyle \lim_{x\to +\infty} f(x) = 1\) et \(\displaystyle \lim_{x\to -\infty} f(x) = 1\).<br>
+            🗣️ النهاية ف \(+\infty\) و \(-\infty\) هي 1.</p>
+
+            <p><strong>2. Signe de \(f(x)\) :</strong><br>
+            Dénominateur \(x^2+1 > 0\) pour tout \(x\). Le signe de \(f\) est donc celui du numérateur \(x^2-1\).<br>
+            \(x^2-1 \ge 0 \iff x \le -1 \text{ ou } x \ge 1\).<br>
+            Tableau :<br>
+            - \(f(x) > 0\) sur \((-\infty, -1) \cup (1, +\infty)\)<br>
+            - \(f(x) = 0\) en \(x=-1\) et \(x=1\)<br>
+            - \(f(x) < 0\) sur \((-1, 1)\).<br>
+            🗣️ الإشارة: موجبة خارج \([-1,1]\)، سالبة بين \(-1\) و \(1\).</p>
+
+            <p><strong>3. Résolution graphique \(f(x) \ge 0\) :</strong><br>
+            Graphiquement, on cherche les parties de la courbe au-dessus ou sur l’axe des abscisses.<br>
+            D’après le signe : \(x \le -1\) ou \(x \ge 1\).<br>
+            🗣️ الحل البياني: \(x \le -1\) أو \(x \ge 1\).</p>
+
+            <p><strong>4. \(f(x) < 0\) :</strong><br>
+            C’est le complémentaire : \( -1 < x < 1 \).<br>
+            🗣️ \(-1 < x < 1\).</p>
+            <p><em>📌 Remarque :</em> La fonction est paire (\(f(-x)=f(x)\)), sa courbe est symétrique par rapport à l’axe des ordonnées.</p>
+        </div>
+    </div>
+
+    <!-- ============= MINI EXERCICES INTERACTIFS (anciens + deux nouveaux) ============= -->
+    <div class="card">
+        <div class="card-title">✏️ 4. Exercices interactifs – Entraînez-vous !</div>
+        <div class="exercises-grid">
+            <!-- Existant 1 -->
+            <div class="exercise">
+                <h4>📌 Exercice 1 – Sommet d’une parabole</h4>
+                <p>Soit \(f(x)=x^2+2x-3\). Calculez les coordonnées du sommet.</p>
+                <input id="ex1_x" placeholder="x_S"> <input id="ex1_y" placeholder="y_S">
+                <button onclick="checkEx1()">✅ Vérifier</button>
+                <div id="fb1" class="feedback"></div>
+            </div>
+            <!-- Existant 2 -->
+            <div class="exercise">
+                <h4>📌 Exercice 2 – Concavité</h4>
+                <p>\(g(x) = -4x^2 + 3x + 2\). Est-elle ouverte vers le haut ou vers le bas ?</p>
+                <input id="ex2_ans" placeholder="haut / bas">
+                <button onclick="checkEx2()">✅ Vérifier</button>
+                <div id="fb2" class="feedback"></div>
+            </div>
+            <!-- Existant 3 -->
+            <div class="exercise">
+                <h4>📌 Exercice 3 – Hyperbole \(f(x)=\frac{k}{x}\)</h4>
+                <p>Pour \(k=3\), la courbe se trouve dans quels quadrants ? (ex: I et III)</p>
+                <input id="ex3_ans" placeholder="ex: I et III">
+                <button onclick="checkEx3()">✅ Vérifier</button>
+                <div id="fb3" class="feedback"></div>
+            </div>
+
+            <!-- NOUVEAU EXERCICE 4 : Étude d'une parabole -->
+            <div class="exercise">
+                <h4>📌 Exercice 4 – Parabole complète</h4>
+                <p>Soit \(h(x) = -2x^2 + 4x + 1\). <br>
+                1. Donner la concavité (haut/bas).<br>
+                2. Calculer le sommet S.<br>
+                3. Donner l’axe de symétrie.<br>
+                4. Déterminer le maximum ou minimum.</p>
+                <input id="ex4_conc" placeholder="concavité (haut/bas)" style="width:100px"><br>
+                <input id="ex4_xs" placeholder="x_S" style="width:80px"> <input id="ex4_ys" placeholder="y_S" style="width:80px"><br>
+                <input id="ex4_axe" placeholder="axe x = ..." style="width:120px"><br>
+                <input id="ex4_extremum" placeholder="valeur extremum" style="width:100px">
+                <button onclick="checkEx4()">✅ Vérifier</button>
+                <button class="btn-solution" onclick="revealEx4()">🔍 Solution</button>
+                <div id="fb4" class="feedback"></div>
+            </div>
+
+            <!-- NOUVEAU EXERCICE 5 : Hyperbole homographique -->
+            <div class="exercise">
+                <h4>📌 Exercice 5 – Hyperbole \(f(x) = \frac{2x+1}{x-3}\)</h4>
+                <p>1. Domaine de définition.<br>
+                2. Équation de l’asymptote verticale.<br>
+                3. Équation de l’asymptote horizontale.<br>
+                4. Signe de \(f(x)\) (tableau).</p>
+                <input id="ex5_dom" placeholder="Domaine (ex: R\{3})" style="width:130px"><br>
+                <input id="ex5_av" placeholder="Asymptote verticale" style="width:130px"><br>
+                <input id="ex5_ah" placeholder="Asymptote horizontale" style="width:130px"><br>
+                <button onclick="checkEx5()">✅ Vérifier</button>
+                <button class="btn-solution" onclick="revealEx5()">🔍 Solution</button>
+                <div id="fb5" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+    <footer>📚 Niveau Tronc Commun – conforme au programme marocain. Utilisez les curseurs pour observer les variations.</footer>
+</div>
+
+<script>
+    // ---------- PARABOLE CANVAS ----------
+    const canvasP = document.getElementById('parabolaCanvas');
+    const ctxP = canvasP.getContext('2d');
+    canvasP.width = 550; canvasP.height = 420;
+    let widthP = 550, heightP = 420;
+    const xMinP = -6, xMaxP = 6, yMinP = -4.5, yMaxP = 12;
+    function toXP(x) { return ((x - xMinP) / (xMaxP - xMinP)) * widthP; }
+    function toYP(y) { return ((yMaxP - y) / (yMaxP - yMinP)) * heightP; }
+    function drawGridParab() {
+        ctxP.clearRect(0, 0, widthP, heightP);
+        ctxP.strokeStyle = "#cbd5e1"; ctxP.lineWidth = 0.7;
+        for(let x = -6; x<=6; x+=1) { let px = toXP(x); ctxP.beginPath(); ctxP.moveTo(px,0); ctxP.lineTo(px,heightP); ctxP.stroke(); ctxP.fillStyle="#334155"; ctxP.fillText(x, px-4, toYP(0)+12); }
+        for(let y = -4; y<=12; y+=1) { let py = toYP(y); ctxP.beginPath(); ctxP.moveTo(0,py); ctxP.lineTo(widthP,py); ctxP.stroke(); if(y!==0) ctxP.fillText(y, toXP(xMinP)+5, py-3); }
+        ctxP.beginPath(); ctxP.lineWidth=2; ctxP.strokeStyle="#1e293b";
+        let x0=toXP(0), y0=toYP(0); ctxP.moveTo(toXP(xMinP), y0); ctxP.lineTo(toXP(xMaxP), y0); ctxP.moveTo(x0, toYP(yMinP)); ctxP.lineTo(x0, toYP(yMaxP)); ctxP.stroke();
+    }
+    function drawParabola(a,b,c) {
+        drawGridParab(); if(Math.abs(a)<0.001) return;
+        ctxP.beginPath(); ctxP.lineWidth=3; ctxP.strokeStyle="#e63946";
+        let first=true;
+        for(let x=xMinP; x<=xMaxP; x+=0.05){
+            let y = a*x*x + b*x + c;
+            if(y<yMinP-0.8 || y>yMaxP+0.8) { first=true; continue;}
+            let px=toXP(x), py=toYP(y);
+            if(first){ ctxP.moveTo(px,py); first=false; } else ctxP.lineTo(px,py);
+        }
+        ctxP.stroke();
+        let xv = -b/(2*a), yv = a*xv*xv + b*xv + c;
+        if(xv>=xMinP && xv<=xMaxP && yv>=yMinP && yv<=yMaxP){
+            ctxP.fillStyle="#d00000"; ctxP.beginPath(); ctxP.arc(toXP(xv), toYP(yv), 6,0,2*Math.PI); ctxP.fill();
+            ctxP.fillStyle="#000"; ctxP.fillText("Sommet", toXP(xv)+5, toYP(yv)-5);
+        }
+    }
+    let aP=1,bP=0,cP=0;
+    const sA=document.getElementById('parabA'), sB=document.getElementById('parabB'), sC=document.getElementById('parabC');
+    const spanA=document.getElementById('aVal'), spanB=document.getElementById('bVal'), spanC=document.getElementById('cVal');
+    const mathPar=document.getElementById('parabMath');
+    function updateParab(){
+        aP=parseFloat(sA.value); bP=parseFloat(sB.value); cP=parseFloat(sC.value);
+        spanA.innerText=aP.toFixed(2); spanB.innerText=bP.toFixed(2); spanC.innerText=cP.toFixed(2);
+        drawParabola(aP,bP,cP);
+        let xv = -bP/(2*aP), yv = aP*xv*xv + bP*xv + cP;
+        mathPar.innerHTML = `📐 \(f(x)=${aP.toFixed(2)}x^2 ${bP>=0?'+':'-'} ${Math.abs(bP).toFixed(2)}x ${cP>=0?'+':'-'} ${Math.abs(cP).toFixed(2)}\) &nbsp;| 👑 Sommet (${xv.toFixed(2)}, ${yv.toFixed(2)})`;
+        if(window.MathJax) MathJax.typesetPromise?.([mathPar]);
+    }
+    sA.addEventListener('input',updateParab); sB.addEventListener('input',updateParab); sC.addEventListener('input',updateParab);
+    document.getElementById('resetParab').onclick=()=>{ sA.value='1'; sB.value='0'; sC.value='0'; updateParab(); };
+    
+    // ---------- HYPERBOLE (f(x)=k/x) ----------
+    const canvasH = document.getElementById('hyperbolaCanvas');
+    const ctxH = canvasH.getContext('2d');
+    canvasH.width = 550; canvasH.height = 420;
+    let widthH = 550, heightH = 420;
+    const xMinH = -6, xMaxH = 6, yMinH = -5, yMaxH = 5;
+    function toXH(x){ return ((x - xMinH) / (xMaxH - xMinH)) * widthH; }
+    function toYH(y){ return ((yMaxH - y) / (yMaxH - yMinH)) * heightH; }
+    function drawGridHyper() {
+        ctxH.clearRect(0, 0, widthH, heightH);
+        ctxH.strokeStyle = "#cbd5e1"; ctxH.lineWidth = 0.7;
+        for(let x=-6; x<=6; x+=1) { let px = toXH(x); ctxH.beginPath(); ctxH.moveTo(px,0); ctxH.lineTo(px,heightH); ctxH.stroke(); if(x!==0) ctxH.fillText(x, px-4, toYH(0)+12); }
+        for(let y=-5; y<=5; y+=1) { let py = toYH(y); ctxH.beginPath(); ctxH.moveTo(0,py); ctxH.lineTo(widthH,py); ctxH.stroke(); if(y!==0) ctxH.fillText(y, toXH(xMinH)+5, py-3); }
+        ctxH.beginPath(); ctxH.lineWidth=2; ctxH.strokeStyle="#1e293b";
+        let x0=toXH(0), y0=toYH(0); ctxH.moveTo(toXH(xMinH), y0); ctxH.lineTo(toXH(xMaxH), y0); ctxH.moveTo(x0, toYH(yMinH)); ctxH.lineTo(x0, toYH(yMaxH)); ctxH.stroke();
+        // asymptotes (axes)
+        ctxH.setLineDash([5,5]); ctxH.strokeStyle = "#aaa";
+        ctxH.beginPath(); ctxH.moveTo(toXH(0), toYH(yMinH)); ctxH.lineTo(toXH(0), toYH(yMaxH)); ctxH.stroke();
+        ctxH.beginPath(); ctxH.moveTo(toXH(xMinH), toYH(0)); ctxH.lineTo(toXH(xMaxH), toYH(0)); ctxH.stroke();
+        ctxH.setLineDash([]);
+    }
+    function drawHyperbola(k) {
+        drawGridHyper();
+        if(k===0) return;
+        ctxH.beginPath(); ctxH.lineWidth=3; ctxH.strokeStyle = k>0 ? "#2a9d8f" : "#e76f51";
+        // branche x>0
+        let first=true;
+        for(let x=0.1; x<=xMaxH; x+=0.05){
+            let y = k / x;
+            if(y<yMinH-0.5 || y>yMaxH+0.5) { first=true; continue; }
+            let px=toXH(x), py=toYH(y);
+            if(first){ ctxH.moveTo(px,py); first=false; } else ctxH.lineTo(px,py);
+        }
+        ctxH.stroke();
+        // branche x<0
+        first=true;
+        for(let x=-0.1; x>=xMinH; x-=0.05){
+            let y = k / x;
+            if(y<yMinH-0.5 || y>yMaxH+0.5) { first=true; continue; }
+            let px=toXH(x), py=toYH(y);
+            if(first){ ctxH.moveTo(px,py); first=false; } else ctxH.lineTo(px,py);
+        }
+        ctxH.stroke();
+    }
+    let hypK = 1;
+    const hypKSlider = document.getElementById('hypK');
+    const hypKSpan = document.getElementById('hypKVal');
+    const hyperMathDiv = document.getElementById('hyperMath');
+    function updateHyper() {
+        hypK = parseFloat(hypKSlider.value);
+        hypKSpan.innerText = hypK.toFixed(2);
+        drawHyperbola(hypK);
+        hyperMathDiv.innerHTML = `📐 \( f(x) = \\frac{${hypK.toFixed(2)}}{x} \) &nbsp;| 🧷 Asymptotes : x=0, y=0 &nbsp;| ${hypK>0 ? 'Quadrants I et III' : (hypK<0 ? 'Quadrants II et IV' : 'k=0 (droite)')}`;
+        if(window.MathJax) MathJax.typesetPromise?.([hyperMathDiv]);
+    }
+    hypKSlider.addEventListener('input', updateHyper);
+    document.getElementById('resetHyp').onclick = () => { hypKSlider.value = '1'; updateHyper(); };
+    updateParab();
+    updateHyper();
+
+    // Toggle correction exercice 3 (f(x)=(x²-1)/(x²+1))
+    document.getElementById('toggleCorrection').onclick = function() {
+        let div = document.getElementById('correctionDetails');
+        div.style.display = div.style.display === 'none' ? 'block' : 'none';
+        this.textContent = div.style.display === 'none' ? '📖 Afficher la correction complète' : '🙈 Masquer la correction';
+    };
+
+    // ----- Mini exercices (anciens) -----
+    function checkEx1() {
+        let x = parseFloat(document.getElementById('ex1_x').value);
+        let y = parseFloat(document.getElementById('ex1_y').value);
+        if(x === -1 && y === -4) document.getElementById('fb1').innerHTML = '<span class="correct">✔️ Correct ! Sommet (-1,-4)</span>';
+        else document.getElementById('fb1').innerHTML = '<span class="incorrect">❌ x_S = -b/(2a) = -2/2 = -1, y_S = (-1)^2+2(-1)-3 = -4</span>';
+    }
+    function checkEx2() {
+        let ans = document.getElementById('ex2_ans').value.trim().toLowerCase();
+        if(ans === 'bas') document.getElementById('fb2').innerHTML = '<span class="correct">✔️ Correct (a=-4<0 → ouverte vers le bas)</span>';
+        else document.getElementById('fb2').innerHTML = '<span class="incorrect">❌ a est négatif → vers le bas.</span>';
+    }
+    function checkEx3() {
+        let ans = document.getElementById('ex3_ans').value.trim().toLowerCase();
+        if(ans === 'i et iii' || ans === 'i and iii' || ans === '1 et 3') document.getElementById('fb3').innerHTML = '<span class="correct">✔️ Exact ! Pour k=3>0, les branches sont dans les quadrants I et III.</span>';
+        else document.getElementById('fb3').innerHTML = '<span class="incorrect">❌ Pour k>0 : quadrant I (x>0,y>0) et quadrant III (x<0,y<0).</span>';
+    }
+
+    // ----- NOUVEAU EXERCICE 4 : Parabole h(x) = -2x²+4x+1 -----
+    function checkEx4() {
+        let conc = document.getElementById('ex4_conc').value.trim().toLowerCase();
+        let xs = parseFloat(document.getElementById('ex4_xs').value);
+        let ys = parseFloat(document.getElementById('ex4_ys').value);
+        let axe = document.getElementById('ex4_axe').value.trim();
+        let extr = parseFloat(document.getElementById('ex4_extremum').value);
+        let ok = true;
+        if(conc !== 'bas') ok = false;
+        if(xs !== 1 || ys !== 3) ok = false;
+        if(axe !== 'x=1' && axe !== 'x = 1') ok = false;
+        if(extr !== 3) ok = false;
+        if(ok) document.getElementById('fb4').innerHTML = '<span class="correct">✔️ Parfait ! a<0 → concave vers le bas. Sommet (1,3), axe x=1, maximum = 3.</span>';
+        else document.getElementById('fb4').innerHTML = '<span class="incorrect">❌ Revois la correction. a=-2 → bas. x_S = -b/(2a) = -4/(2*(-2)) = -4/(-4)=1, y_S = -2(1)²+4(1)+1 = -2+4+1=3. Axe x=1. Maximum = 3.</span>';
+    }
+    function revealEx4() {
+        document.getElementById('fb4').innerHTML = '<span class="correct">🔍 Solution : Concavité vers le bas (a=-2<0). Sommet (1,3). Axe de symétrie x=1. Maximum = 3. 🗣️ بالدارجة: a سالب → تتحت، الرأس (1,3)، محور التناظر x=1، القيمة القصوى 3.</span>';
+    }
+
+    // ----- NOUVEAU EXERCICE 5 : Hyperbole f(x) = (2x+1)/(x-3) -----
+    function checkEx5() {
+        let dom = document.getElementById('ex5_dom').value.trim();
+        let av = document.getElementById('ex5_av').value.trim();
+        let ah = document.getElementById('ex5_ah').value.trim();
+        let ok = true;
+        if(!dom.includes('3') && !dom.includes('{3}')) ok = false;
+        if(av !== 'x=3' && av !== 'x = 3') ok = false;
+        if(ah !== 'y=2' && ah !== 'y = 2') ok = false;
+        if(ok) document.getElementById('fb5').innerHTML = '<span class="correct">✔️ Très bien ! Domaine : R\{3}, Asymptote verticale x=3, horizontale y=2.</span>';
+        else document.getElementById('fb5').innerHTML = '<span class="incorrect">❌ Correction : Df = R\{3} (dénominateur nul en x=3). Asymptote verticale x=3. Asymptote horizontale y=2 (limite en ±∞).</span>';
+    }
+    function revealEx5() {
+        document.getElementById('fb5').innerHTML = '<span class="correct">🔍 Solution détaillée :<br>1. Domaine : x≠3 → ℝ\{3}.<br>2. Asymptote verticale : x=3.<br>3. Asymptote horizontale : lim_{x→±∞} f(x)=2 → y=2.<br>4. Signe : tableau avec racine x=-1/2, et pôle x=3. f(x)>0 sur ]-∞, -1/2[ ∪ ]3, +∞[, f(x)<0 sur ]-1/2, 3[.<br>🗣️ بالدارجة: x=3 خط مقارب عمودي، y=2 خط مقارب أفقي.</span>';
+    }
+</script>
+</body>
+</html>
